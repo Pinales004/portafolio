@@ -651,9 +651,13 @@ picture{display:block}
   .edu h3{font-size:18px;margin-top:10px}
   /* contacto compacto */
   .contact-panel{padding:36px 20px;border-radius:24px}
-  .contact-panel h2{font-size:52px;margin-top:20px}
+  .contact-prompt{overflow-wrap:anywhere}
+  .contact-avail{text-align:left}
+  .contact-avail>span:last-child{min-width:0}
+  .contact-panel h2{font-size:clamp(34px,11vw,52px);margin-top:20px}
   .contact-phrase{font-size:16px;margin-top:18px}
-  .contact-email{margin-top:22px;font-size:17px}
+  .contact-email{margin-top:22px;font-size:17px;max-width:100%}
+  .contact-meta span{max-width:100%;overflow-wrap:anywhere;text-align:center}
   .contact-actions{margin-top:24px;gap:10px}
   .contact-actions .btn{min-height:50px;padding:0 20px}
   .contact-meta{margin-top:24px;padding-top:20px;gap:6px 18px}
