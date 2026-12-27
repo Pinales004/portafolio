@@ -1,6 +1,4 @@
 
-{"@context":"https://schema.org","@type":"Person","name":"José Javier Pinales Alvarado","jobTitle":"Software Engineer | .NET Backend Developer","address":{"@type":"PostalAddress","addressCountry":"DO"},"email":"mailto:pinales946@gmail.com","sameAs":["https://www.linkedin.com/in/jose-javier-pinales-alvarado-8111921b3/","https://github.com/Pinales004"],"knowsAbout":["C#",".NET","ASP.NET Core","REST APIs","SQL Server","Clean Architecture","Angular","Docker"]}
-
 
 (function(){
   "use strict";
