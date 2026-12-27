@@ -155,7 +155,7 @@ h2 .accent{color:var(--primary)}
 .feature-foot .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .note{color:var(--faint);font-size:13.5px;margin:26px auto 0;font-family:var(--mono);text-align:center;max-width:78ch;line-height:1.7}
 /* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,6vw,80px);align-items:start}
+.about-grid{display:grid;grid-template-columns:minmax(0,72ch);align-items:start}
 .about-grid .lead-p{font-size:clamp(19px,2.2vw,23px);line-height:1.55;font-weight:600;letter-spacing:-.015em;margin:0 0 20px}
 .about-grid p{color:var(--muted);margin:0 0 18px;font-size:16.5px}
 .about-grid p strong{color:var(--text)}
