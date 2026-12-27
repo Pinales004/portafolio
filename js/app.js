@@ -480,7 +480,7 @@
     var nextId = CASE_ORDER[(CASE_ORDER.indexOf(openCaseId) + 1) % CASE_ORDER.length];
     var nextTitle = (PROJECTS[nextId][lang] || PROJECTS[nextId].es).title;
     html += '<div class="case-next"><div><span>' + L.next + '</span><strong>' + esc(nextTitle) + '</strong></div>'
-      + '<button type="button" class="btn primary" data-open-project="' + nextId + '"><span>' + L.view + '</span><span aria-hidden="true">→</span></button></div>';
+      + '<a class="btn primary" href="#proyecto/' + nextId + '" data-open-project="' + nextId + '"><span>' + L.view + '</span><span aria-hidden="true">→</span></a></div>';
     caseBody.innerHTML = html;
     overlay.scrollTop = keepScroll ? scroll : 0;
   }
@@ -488,15 +488,20 @@
 
   function openCase(id, opener, push){
     if (!PROJECTS[id]) return;
+    if (opener && !overlay.contains(opener)) lastOpener = opener;
     openCaseId = id;
-    if (opener) lastOpener = opener;
+    renderCase(false);
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
-    renderCase(false);
+    /* En el shell móvil el documento es quien hace scroll: llevar la
+       ventana al inicio para que la cabecera del caso quede a la vista. */
+    try { window.scrollTo({top:0, left:0, behavior:"instant"}); }
+    catch(e){ window.scrollTo(0, 0); }
+    overlay.scrollTop = 0;
     if (push !== false){
       try { history.pushState({caseId:id}, "", "#proyecto/" + id); } catch(e){}
     }
-    document.getElementById("case-back").focus();
+    document.getElementById("case-back").focus({preventScroll:true});
   }
   function closeCase(push){
     if (!openCaseId) return;
@@ -510,11 +515,17 @@
     if (target && document.contains(target)){
       target.scrollIntoView({block:"center"});
       target.focus({preventScroll:true});
+    } else {
+      var section = document.getElementById("proyectos");
+      if (section) section.scrollIntoView();
     }
   }
   document.addEventListener("click", function(e){
-    var btn = e.target.closest("[data-open-project]");
-    if (btn){ openCase(btn.getAttribute("data-open-project"), btn); }
+    var btn = e.target && e.target.closest ? e.target.closest("[data-open-project]") : null;
+    if (btn){
+      e.preventDefault();
+      openCase(btn.getAttribute("data-open-project"), btn);
+    }
   });
   document.getElementById("case-back").addEventListener("click", function(){ closeCase(); });
   caseClose.addEventListener("click", function(){ closeCase(); });
@@ -531,15 +542,15 @@
       else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
     }
   });
-  window.addEventListener("popstate", function(){
+  function syncCaseFromHash(){
     var m = location.hash.match(/^#proyecto\/([a-z0-9-]+)$/);
-    if (m && PROJECTS[m[1]]) openCase(m[1], null, false);
-    else if (openCaseId) closeCase(false);
-  });
-  (function(){
-    var m = location.hash.match(/^#proyecto\/([a-z0-9-]+)$/);
-    if (m && PROJECTS[m[1]]) openCase(m[1], null, false);
-  })();
+    if (m && PROJECTS[m[1]]){
+      if (openCaseId !== m[1]) openCase(m[1], null, false);
+    } else if (openCaseId) closeCase(false);
+  }
+  window.addEventListener("popstate", syncCaseFromHash);
+  window.addEventListener("hashchange", syncCaseFromHash);
+  syncCaseFromHash();
 
   /* ---------- personalidad backend: editor, arquitectura, filtros ---------- */
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
