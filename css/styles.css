@@ -174,8 +174,11 @@ h2 .accent{color:var(--primary)}
 .tech-row h3 .n{font-family:var(--mono);font-size:12px;color:var(--primary);font-weight:500}
 .tech-row .focus{font-family:var(--mono);font-size:10.5px;color:var(--success);border:1px solid rgba(52,211,153,.4);padding:2px 9px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase}
 .tech-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tech-row li{font-family:var(--mono);font-size:13px;color:var(--text);border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px}
-.tech-row li:hover{border-color:#35507A;color:var(--primary)}
+.tech-row li{font-family:var(--mono);font-size:13px;color:var(--text);border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;display:inline-flex;align-items:center;gap:9px;max-width:100%}
+.tech-row li:hover{border-color:#35507A;color:var(--primary);transform:translateY(-1px)}
+.tech-logo{width:20px;height:20px;object-fit:contain;flex:none}
+.tech-row.core .tech-logo{width:22px;height:22px}
+.logo-invert{filter:invert(1)}
 /* methodology */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .step{border-top:2px solid var(--line);padding-top:24px;position:relative}
@@ -330,7 +333,7 @@ nav.main a[aria-current="true"]{color:var(--primary);background:rgba(56,189,248,
 .burger:hover{border-color:#35507A;color:var(--primary)}
 .work-card,.job,.edu article{transition:border-color .22s var(--ease),box-shadow .22s var(--ease)}
 .work-card:hover,.job:hover,.edu article:hover{border-color:#35507A;box-shadow:0 24px 48px -32px rgba(0,0,0,.8)}
-.tech-row li{transition:border-color .18s var(--ease),color .18s var(--ease)}
+.tech-row li{transition:border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
 .work-link,.social a,.foot nav a{transition:color .18s var(--ease)}
 .shot img{aspect-ratio:1900/940;object-fit:cover}
 .case-media .shot img{aspect-ratio:auto}
@@ -636,7 +639,8 @@ picture{display:block}
   .tech-row{padding:16px 2px;gap:10px}
   .tech-row.core{padding:16px 12px;margin:0 -12px}
   .tech-row h3{font-size:17px}
-  .tech-row li{padding:5px 10px;font-size:12px}
+  .tech-row li{padding:6px 10px;font-size:12px;gap:7px}
+  .tech-logo,.tech-row.core .tech-logo{width:17px;height:17px}
   .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 18px}
   .step{padding-top:16px}
   .step h3{font-size:17px;margin-top:10px}
