@@ -1,5 +1,4 @@
 
-
 (function(){
   "use strict";
   var EN = {
@@ -121,6 +120,95 @@
     foot_role:"Software Engineer | .NET Backend Developer", foot_top:"Back to top ↑"
   };
 
+  /* ---------- logos de tecnologías: logo oficial si existe, glifo si es un concepto ---------- */
+  var TECH_GLYPHS = {
+    layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    blocks:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    broadcast:'<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
+    exchange:'<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 21l-4-4 4-4"/>',
+    file:'<path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 13h6M9 17h6"/>',
+    gauge:'<path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-4"/><circle cx="12" cy="15" r="1.4"/><path d="M3 19h18"/>',
+    link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6l1.5-1.5"/>',
+    refresh:'<path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/>',
+    building:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M2 21h20M16 9h3a1 1 0 0 1 1 1v11"/><path d="M8 7h2m-2 4h2m-2 4h2"/>',
+    database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    shapes:'<circle cx="8" cy="8" r="4"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M17 3l4 7h-8l4-7Z"/>',
+    sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/>',
+    pattern:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+    infinity:'<path d="M8 12c-2 0-4-1.8-4-4s1.8-4 4-4c3 0 5 8 8 8 2 0 4-1.8 4-4s-1.8-4-4-4c-3 0-5 8-8 8Z"/>',
+    badge:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+    filter:'<path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z"/>',
+    server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    activity:'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
+    chart:'<path d="M5 20V11M11 20V4M17 20v-6M3 20h18"/>',
+    clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 12h6M9 16h4"/>',
+    package:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>'
+  };
+  function techLogo(file){
+    var wide = file.indexOf("wordmark") !== -1;
+    return '<img class="tech-logo' + (wide ? " wide" : "") + '" src="assets/tech/' + file + '.svg" alt="" aria-hidden="true" width="' + (wide ? 27 : 18) + '" height="18" decoding="async">';
+  }
+  function techGlyph(name, color){
+    return '<svg class="tech-glyph" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TECH_GLYPHS[name] + '</svg>';
+  }
+  function techIcon(label){
+    var t = label.toLowerCase();
+    function has(s){ return t.indexOf(s) !== -1; }
+    if (has("asp.net")) return techLogo("dotnet-wordmark");
+    if (has("c#")) return techLogo("csharp");
+    if (has(".net")) return techLogo("dotnet");
+    if (has("angular")) return techLogo("angular");
+    if (has("signalr")) return techGlyph("broadcast", "#A99BFF");
+    if (has("jwt")) return techLogo("jwt");
+    if (has("sql server") || has("t-sql") || has("ssrs") || has("reporting services")) return techLogo("sqlserver");
+    if (has("ef core") || has("entity framework")) return techGlyph("database", "#A99BFF");
+    if (has("repository")) return techGlyph("database", "#38BDF8");
+    if (has("unit of work")) return techGlyph("package", "#38BDF8");
+    if (has("clean architecture")) return techGlyph("layers", "#A99BFF");
+    if (has("modular")) return techGlyph("blocks", "#38BDF8");
+    if (has("rest")) return techGlyph("exchange", "#34D399");
+    if (has("document")) return techGlyph("file", "#FBBF24");
+    if (has("optim") || has("query tuning")) return techGlyph("gauge", "#34D399");
+    if (has("integra")) return techGlyph("link", "#38BDF8");
+    if (has("modern")) return techGlyph("refresh", "#34D399");
+    if (has("regist")) return techGlyph("building", "#FBBF24");
+    if (has("indicador") || has("indicator")) return techGlyph("chart", "#38BDF8");
+    if (has("servicios backend") || has("backend services")) return techGlyph("server", "#A99BFF");
+    if (has("solicitud") || has("application management")) return techGlyph("clipboard", "#FBBF24");
+    if (has("swagger") || has("openapi")) return techLogo("swagger");
+    if (has("docker")) return techLogo("docker");
+    if (has("github")) return techLogo("github");
+    if (t === "git") return techLogo("git");
+    if (has("azure devops")) return techLogo("azuredevops");
+    if (has("jira")) return techLogo("jira");
+    if (has("postman")) return techLogo("postman");
+    if (has("typescript")) return techLogo("typescript");
+    if (has("javascript")) return techLogo("javascript");
+    if (has("html5")) return techLogo("html5");
+    if (has("css3")) return techLogo("css3");
+    if (has("scss") || has("sass")) return techLogo("sass");
+    if (has("linq")) return techGlyph("filter", "#A99BFF");
+    if (has("stored")) return techGlyph("database", "#F87171");
+    if (has("solid")) return techGlyph("shapes", "#FBBF24");
+    if (has("clean code")) return techGlyph("sparkle", "#34D399");
+    if (has("design patterns")) return techGlyph("pattern", "#38BDF8");
+    if (has("scrum")) return techGlyph("refresh", "#34D399");
+    if (has("continua") || has("continuous")) return techGlyph("infinity", "#38BDF8");
+    if (has("calidad") || has("quality")) return techGlyph("badge", "#34D399");
+    if (has("iis")) return techGlyph("server", "#38BDF8");
+    if (has("signals")) return techGlyph("activity", "#F472B6");
+    return techGlyph("layers", "#38BDF8");
+  }
+  function decorateChips(root){
+    var scope = (root && root.querySelectorAll) ? root : document;
+    Array.prototype.slice.call(scope.querySelectorAll(".tags li, .tech-row li")).forEach(function(li){
+      if (li.querySelector(".tech-logo, .tech-glyph")) return;
+      var label = li.textContent.trim();
+      if (label) li.insertAdjacentHTML("afterbegin", techIcon(label));
+    });
+  }
+  decorateChips(document);
+
   var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
   var ES = {};
   nodes.forEach(function(el){ ES[el.getAttribute("data-i18n")] = el.textContent; });
@@ -134,6 +222,7 @@
       var k = el.getAttribute("data-i18n");
       el.textContent = (next === "en" && EN[k]) ? EN[k] : ES[k];
     });
+    decorateChips(document); /* el cambio de idioma reescribe el texto y borra el logo: se repone */
     btnEs.setAttribute("aria-pressed", next === "es" ? "true" : "false");
     btnEn.setAttribute("aria-pressed", next === "en" ? "true" : "false");
     document.title = "José Javier Pinales Alvarado — Software Engineer | .NET Backend Developer";
@@ -458,6 +547,7 @@
     html += '<div class="case-next"><div><span>' + L.next + '</span><strong>' + esc(nextTitle) + '</strong></div>'
       + '<a class="btn primary" href="#proyecto/' + nextId + '" data-open-project="' + nextId + '"><span>' + L.view + '</span><span aria-hidden="true">→</span></a></div>';
     caseBody.innerHTML = html;
+    decorateChips(caseBody);
     overlay.scrollTop = keepScroll ? scroll : 0;
   }
   window.__renderCase = renderCase;
@@ -632,6 +722,7 @@
       + '<h3>' + esc(d.title) + '</h3><p>' + esc(d.desc) + '</p>'
       + '<ul class="tags">' + d.chips.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>'
       + '<p class="arch-rule">' + esc(d.rule) + '</p>';
+    decorateChips(archDetail);
   }
   archBtns.forEach(function(btn, i){
     btn.addEventListener("click", function(){ currentLayer = btn.getAttribute("data-layer"); renderArch(); });
