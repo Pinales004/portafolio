@@ -19,7 +19,7 @@
     jd_desc:"Remote access built for developers: connect to your own machines from the browser, with code-based approval. The API (.NET 10) and the web app (Angular) are done and tested locally; the agent that has to run on the target PC is still missing, which is why the project is on hold.",
     jd_org:"Designed and built by me · .NET 10 API + Angular web",
     figcap:"Real screenshot of the JaviDesk home page.",
-    figcap2:"Real screenshot: SISMAP Educación home, Education Centers.",
+    figcap2:"Real screenshot: SISMAP Centros Educativos home page.",
     figcap2b:"Real screenshot: education-center ranking and provincial map.",
     figcap6:"Real screenshot: new ASFL registration and sign-in on SIGASFL.",
     visit_site:"Visit official site", visit_site2:"Visit official site",
@@ -69,7 +69,7 @@
     api_org:"Personal project · .NET 8",
     api_mock_ok:"Repository + Unit of Work",
     see_github:"View repository", see_github2:"View repository",
-    proj_note:"// JaviDesk, SISMAP Educación, and SIGASFL: real screenshots. Burocracia Cero, sso-universal-auth, and Api-Base: representations built into this page. For institutional systems I show no code or internal details.",
+    proj_note:"// JaviDesk, SISMAP Centros Educativos, and SIGASFL: real screenshots. Burocracia Cero, sso-universal-auth, and Api-Base: representations built into this page. For institutional systems I show no code or internal details.",
     about_kicker:"About me", about_h_a:"Backend developer", about_h_b:"since 2022.",
     about_p1:"I'm a software developer working mainly on backend with C# and ASP.NET Core. Since 2022 I've built systems for Dominican public institutions: first at the Ministry of Economy, Planning and Development (MEPyD) and, since April 2025, at the Ministry of Public Administration (MAP).",
     about_p2:"My day-to-day work is designing REST APIs, modeling SQL Server databases, integrating systems that didn't talk to each other, and maintaining applications already in production. I organize code in layers and modules — Clean Architecture, SOLID, Repository, and Unit of Work — because these systems are maintained by more than one person, over years.",
@@ -83,7 +83,7 @@
         exp_kicker:"Experience", exp_h:"Work experience.",
     job1_when:"April 2025 — Present", job1_role:"Software Developer",
     job1_org:"Ministry of Public Administration (MAP) · Dominican Republic",
-    job1_desc:"Development and maintenance of institutional systems, including SISMAP Educación. Backend work with .NET and SQL Server: REST APIs, indicator processing, document management, and query optimization.",
+    job1_desc:"Development and maintenance of institutional systems, including SISMAP Centros Educativos. Backend work with .NET and SQL Server: REST APIs, indicator processing, document management, and query optimization.",
     tag_modular:"Modular architecture",
     job2_when:"September 2022 — May 2025", job2_role:"Software Developer",
     job2_org:"Ministry of Economy, Planning and Development (MEPyD) · Dominican Republic",
@@ -299,16 +299,16 @@
     },
     "sismap": {
       media:{
-        es:'<div class="shot-duo"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/1b6c81a90d.webp 800w, assets/img/545f1c259e.webp 1280w, assets/img/c4d0e5275b.webp 1903w" sizes="(max-width: 900px) 92vw, 545px"><img src="assets/img/e4de28b5b0.png" width="1903" height="937" loading="lazy" decoding="async" alt="Captura real de SISMAP Educación: portada de Centros Educativos"></picture><figcaption class="figcap">Captura real: portada de SISMAP Educación, Centros Educativos.</figcaption></figure><figure class="shot"><picture><source type="image/webp" srcset="assets/img/48d0b0d6a9.webp 800w, assets/img/aa6f47586c.webp 1280w, assets/img/c2621407b6.webp 1915w" sizes="(max-width: 900px) 92vw, 545px"><img src="assets/img/b409574c1b.png" width="1915" height="938" loading="lazy" decoding="async" alt="Captura real de SISMAP Educación: ranking de centros educativos con mapa provincial"></picture><figcaption class="figcap">Captura real: ranking de centros educativos y mapa provincial.</figcaption></figure></div>',
-        en:'<div class="shot-duo"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/1b6c81a90d.webp 800w, assets/img/545f1c259e.webp 1280w, assets/img/c4d0e5275b.webp 1903w" sizes="(max-width: 900px) 92vw, 545px"><img src="assets/img/e4de28b5b0.png" width="1903" height="937" loading="lazy" decoding="async" alt="Real screenshot of SISMAP Educación: Education Centers home page"></picture><figcaption class="figcap">Real screenshot: SISMAP Educación home, Education Centers.</figcaption></figure><figure class="shot"><picture><source type="image/webp" srcset="assets/img/48d0b0d6a9.webp 800w, assets/img/aa6f47586c.webp 1280w, assets/img/c2621407b6.webp 1915w" sizes="(max-width: 900px) 92vw, 545px"><img src="assets/img/b409574c1b.png" width="1915" height="938" loading="lazy" decoding="async" alt="Real screenshot of SISMAP Educación: education-center ranking with provincial map"></picture><figcaption class="figcap">Real screenshot: education-center ranking and provincial map.</figcaption></figure></div>'
+        es:'<div class="shot-duo"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/1b6c81a90d.webp 800w, assets/img/545f1c259e.webp 1280w, assets/img/c4d0e5275b.webp 1903w" sizes="(max-width: 900px) 92vw, 545px"><img src="assets/img/e4de28b5b0.png" width="1903" height="937" loading="lazy" decoding="async" alt="Captura real de SISMAP Centros Educativos: portada"></picture><figcaption class="figcap">Captura real: portada de SISMAP Centros Educativos.</figcaption></figure><figure class="shot"><picture><source type="image/webp" srcset="assets/img/48d0b0d6a9.webp 800w, assets/img/aa6f47586c.webp 1280w, assets/img/c2621407b6.webp 1915w" sizes="(max-width: 900px) 92vw, 545px"><img src="assets/img/b409574c1b.png" width="1915" height="938" loading="lazy" decoding="async" alt="Captura real de SISMAP Centros Educativos: ranking de centros educativos con mapa provincial"></picture><figcaption class="figcap">Captura real: ranking de centros educativos y mapa provincial.</figcaption></figure></div>',
+        en:'<div class="shot-duo"><figure class="shot"><picture><source type="image/webp" srcset="assets/img/1b6c81a90d.webp 800w, assets/img/545f1c259e.webp 1280w, assets/img/c4d0e5275b.webp 1903w" sizes="(max-width: 900px) 92vw, 545px"><img src="assets/img/e4de28b5b0.png" width="1903" height="937" loading="lazy" decoding="async" alt="Real screenshot of SISMAP Centros Educativos home page"></picture><figcaption class="figcap">Real screenshot: SISMAP Centros Educativos home page.</figcaption></figure><figure class="shot"><picture><source type="image/webp" srcset="assets/img/48d0b0d6a9.webp 800w, assets/img/aa6f47586c.webp 1280w, assets/img/c2621407b6.webp 1915w" sizes="(max-width: 900px) 92vw, 545px"><img src="assets/img/b409574c1b.png" width="1915" height="938" loading="lazy" decoding="async" alt="Real screenshot of SISMAP Centros Educativos: education-center ranking with provincial map"></picture><figcaption class="figcap">Real screenshot: education-center ranking and provincial map.</figcaption></figure></div>'
       },
       es:{
-        kicker:"Proyecto institucional · Detalles limitados", title:"SISMAP Educación",
-        lede:"SISMAP Educación — Centros Educativos es el Sistema de Monitoreo de la Administración Pública aplicado a los centros educativos: da seguimiento a indicadores de gestión y de aprendizaje, con ranking por provincia.",
+        kicker:"Proyecto institucional · Detalles limitados", title:"SISMAP Centros Educativos",
+        lede:"SISMAP Centros Educativos es el Sistema de Monitoreo de la Administración Pública aplicado a los centros educativos: da seguimiento a indicadores de gestión y de aprendizaje, con ranking por provincia.",
         status:"En producción · Sitio oficial público", type:"Plataforma institucional · MAP / MINERD / MEPyD", role:"Parte del equipo de desarrollo · Backend .NET",
         stack:["Backend .NET","APIs REST","Arquitectura modular","Gestión documental","Procesamiento de indicadores","Optimización SQL"],
         links:[["Sitio oficial — sismap.gob.do","https://sismap.gob.do/centroseducativos/#/home"]],
-        facts:{h:"Alcance que publica el sitio oficial",stats:[["1,529","centros educativos"],["932,160","estudiantes impactados"],["32","provincias"],["18","regionales"],["74","distritos"],["4","ámbitos"],["9","indicadores"],["43","subindicadores"],["136","evidencias por centro"]],note:"Cifras del sitio oficial de SISMAP Educación: describen el alcance de la plataforma, no resultados míos."},
+        facts:{h:"Alcance que publica el sitio oficial",stats:[["1,529","centros educativos"],["932,160","estudiantes impactados"],["32","provincias"],["18","regionales"],["74","distritos"],["4","ámbitos"],["9","indicadores"],["43","subindicadores"],["136","evidencias por centro"]],note:"Cifras del sitio oficial de SISMAP Centros Educativos: describen el alcance de la plataforma, no resultados míos."},
         sections:[
           {h:"Qué es",p:["Es la versión del SISMAP orientada a centros educativos, impulsada por el Ministerio de Administración Pública (MAP) junto al Ministerio de Educación (MINERD) y el Ministerio de Economía, Planificación y Desarrollo (MEPyD). Cada centro reporta evidencias contra un marco común de ámbitos e indicadores, y la plataforma consolida ese avance en tableros y en un ranking nacional y provincial."]},
           {h:"El problema",p:["Sin un sistema común, dar seguimiento a miles de centros educativos depende de reportes dispersos y criterios distintos: no se puede comparar entre provincias ni saber dónde apoyar primero. SISMAP lo convierte en indicadores medibles, con evidencias por centro."]},
@@ -319,12 +319,12 @@
         ]
       },
       en:{
-        kicker:"Institutional project · Limited details", title:"SISMAP Educación",
-        lede:"SISMAP Educación — Education Centers is the Public Administration Monitoring System applied to schools: it tracks management and learning indicators, with a ranking by province.",
+        kicker:"Institutional project · Limited details", title:"SISMAP Centros Educativos",
+        lede:"SISMAP Centros Educativos is the Public Administration Monitoring System applied to schools: it tracks management and learning indicators, with a ranking by province.",
         status:"In production · Public official site", type:"Institutional platform · MAP / MINERD / MEPyD", role:"Part of the development team · .NET backend",
         stack:[".NET backend","REST APIs","Modular architecture","Document management","Indicator processing","SQL optimization"],
         links:[["Official site — sismap.gob.do","https://sismap.gob.do/centroseducativos/#/home"]],
-        facts:{h:"Scope published by the official site",stats:[["1,529","education centers"],["932,160","students reached"],["32","provinces"],["18","regional offices"],["74","districts"],["4","domains"],["9","indicators"],["43","sub-indicators"],["136","pieces of evidence per center"]],note:"Figures from the official SISMAP Educación site: they describe the platform’s scope, not my own results."},
+        facts:{h:"Scope published by the official site",stats:[["1,529","education centers"],["932,160","students reached"],["32","provinces"],["18","regional offices"],["74","districts"],["4","domains"],["9","indicators"],["43","sub-indicators"],["136","pieces of evidence per center"]],note:"Figures from the official SISMAP Centros Educativos site: they describe the platform’s scope, not my own results."},
         sections:[
           {h:"What it is",p:["It’s the SISMAP model applied to education centers, led by the Ministry of Public Administration (MAP) together with the Ministry of Education (MINERD) and the Ministry of Economy, Planning and Development (MEPyD). Each center reports evidence against a common framework of domains and indicators, and the platform consolidates that progress into dashboards and a national and provincial ranking."]},
           {h:"The problem",p:["Without a common system, monitoring thousands of education centers depends on scattered reports and uneven criteria: provinces can’t be compared, and it’s unclear where support is needed first. SISMAP turns that into measurable indicators, with evidence per center."]},
