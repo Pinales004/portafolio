@@ -173,6 +173,64 @@
         <button type="button" data-filter="open" aria-pressed="false" data-i18n="filter_open">Código abierto</button>
       </div>
       <div class="work-grid">
+        <!-- payments-api featured -->
+        <article class="work-card wide" data-cat="backend open">
+          <div class="work-meta">
+            <span data-i18n="pay_kicker">Proyecto personal · GitHub</span>
+            <span class="badge" data-i18n="pay_badge">En desarrollo · semana 1 de 4</span>
+          </div>
+          <h3><span class="mono">payments-api</span></h3>
+          <p class="desc" data-i18n="pay_desc">API de pagos que estoy construyendo por semanas —voy en la 1 de 4—: crear un pago sin duplicarlo si el cliente reintenta, publicarlo con outbox hacia RabbitMQ y avisar el resultado con webhooks firmados. El proveedor de pagos, por ahora, es simulado.</p>
+          <div class="work-org"><span class="org-tile">Pinales004</span><span data-i18n="pay_org">Lo diseñé y lo estoy desarrollando completo · .NET 10</span></div>
+
+          <div class="visual v-slate" role="img" aria-label="Representación visual de payments-api: crear pago con idempotencia, outbox a RabbitMQ y webhook firmado">
+            <div class="flow-steps" aria-hidden="true">
+              <div class="fstep"><span class="check">✓</span><strong>POST /payments</strong><span data-i18n="pay_mock_1s">Crear el pago</span></div>
+              <span class="farrow">→</span>
+              <div class="fstep"><span class="check">✓</span><strong>Idempotency-Key</strong><span data-i18n="pay_mock_2s">201 · 200 · 409 sin duplicar</span></div>
+              <span class="farrow">→</span>
+              <div class="fstep"><span class="check">✓</span><strong>Outbox → RabbitMQ</strong><span data-i18n="pay_mock_3s">Publicación confiable</span></div>
+              <span class="farrow">→</span>
+              <div class="fstep pending"><span class="check">→</span><strong>Webhook HMAC</strong><span data-i18n="pay_mock_4s">Reintentos y DeadLetter</span></div>
+            </div>
+          </div>
+          <p class="figcap" data-i18n="pay_figcap">Representación del flujo de un pago, no una captura.</p>
+
+          <div class="case-grid">
+            <div><h4 data-i18n="case_problem">Problema</h4><p data-i18n="pay_problem">En pagos, un reintento del cliente o una caída a mitad de camino no puede terminar en un cobro duplicado ni en un aviso que nunca llegó.</p></div>
+            <div><h4 data-i18n="case_role">Mi participación</h4><p data-i18n="pay_role">Proyecto personal: diseño y desarrollo completos, con un plan de 4 semanas. La base de la semana 1 ya está en el repositorio público.</p></div>
+            <div><h4 data-i18n="case_arch">Arquitectura</h4><p data-i18n="pay_arch">Monolito modular en .NET 10 con Vertical Slice y CQRS ligero sin MediatR, Minimal APIs y módulos Payments y Webhooks organizados por casos de uso.</p></div>
+          </div>
+          <div class="matrix">
+            <div class="done">
+              <h4 data-i18n="pay_done_h">Hecho en la semana 1</h4>
+              <ul>
+                <li data-i18n="pay_d1">Idempotencia con Idempotency-Key: 201 al crear, 200 al repetir y 409 si cambia el contenido</li>
+                <li data-i18n="pay_d2">Outbox/inbox para publicar y consumir mensajes sin perderlos</li>
+                <li data-i18n="pay_d3">Webhook firmado con HMAC, con reintentos y DeadLetter</li>
+                <li data-i18n="pay_d4">Proveedor de pagos simulado, SQL Server y RabbitMQ con Docker Compose</li>
+                <li data-i18n="pay_d5">Swagger UI en Development y tests unitarios e integración; flujo verificado 9/9 en harness</li>
+              </ul>
+            </div>
+            <div class="todo">
+              <h4 data-i18n="pay_todo_h">Pendiente — aún no implementado</h4>
+              <ul>
+                <li data-i18n="pay_t1">Completar las semanas 2 a 4 del plan</li>
+                <li data-i18n="pay_t2">Sustituir el proveedor simulado por uno real</li>
+                <li data-i18n="pay_t3">Despliegue fuera de local: hoy corre con Docker Compose, sin producción</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature-foot">
+            <ul class="tags"><li>.NET 10</li><li>C#</li><li>SQL Server</li><li>RabbitMQ</li><li>Docker</li><li>Swagger / OpenAPI</li></ul>
+            <div class="links">
+              <a class="btn small" href="https://github.com/Pinales004/payments-api" target="_blank" rel="noopener"><span data-i18n="pay_repo">Ver repositorio</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <a class="btn primary case-btn" href="#proyecto/payments-api" data-open-project="payments-api"><span data-i18n="case_open">Ver caso de estudio</span><span aria-hidden="true">→</span></a>
+        </article>
+
         <!-- JaviDesk featured -->
         <article class="work-card wide" data-cat="backend open">
           <div class="work-meta">
@@ -341,7 +399,7 @@
         </article>
       </div>
 
-      <p class="note" data-i18n="proj_note">// JaviDesk, SISMAP Centros Educativos y SIGASFL: capturas reales. Burocracia Cero, sso-universal-auth y Api-Base: representaciones hechas en esta página. De los sistemas institucionales no muestro código ni detalles internos.</p>
+      <p class="note" data-i18n="proj_note">// JaviDesk, SISMAP Centros Educativos y SIGASFL: capturas reales. payments-api, Burocracia Cero, sso-universal-auth y Api-Base: representaciones hechas en esta página. De los sistemas institucionales no muestro código ni detalles internos.</p>
     </div>
   </section>
 

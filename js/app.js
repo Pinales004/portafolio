@@ -15,6 +15,26 @@
     proj_kicker:"Projects", proj_h_a:"What I've built,", proj_h_b:"with teams and on my own.",
     proj_sub:"On the institutional projects I was part of a team, and I describe only my technical part. The personal ones are mine end to end, with the code on GitHub. Each card opens its full case.",
     case_open:"View case study", case_back:"Back to projects",
+    pay_kicker:"Personal project · GitHub", pay_badge:"In development · week 1 of 4",
+    pay_desc:"A payments API I'm building week by week — currently on week 1 of 4: creating a payment without duplicating it if the client retries, publishing it through an outbox to RabbitMQ, and reporting the result with signed webhooks. The payment provider is simulated for now.",
+    pay_org:"Designed and being built by me · .NET 10",
+    pay_mock_1s:"Create the payment", pay_mock_2s:"201 · 200 · 409, no duplicates",
+    pay_mock_3s:"Reliable publishing", pay_mock_4s:"Retries and DeadLetter",
+    pay_figcap:"Representation of a payment's flow, not a screenshot.",
+    pay_problem:"With payments, a client retry or a failure halfway through must not end in a duplicate charge or a notification that never arrives.",
+    pay_role:"Personal project: full design and development, on a 4-week plan. The week 1 base is already in the public repository.",
+    pay_arch:"Modular monolith on .NET 10 with Vertical Slice and lightweight CQRS without MediatR, Minimal APIs, and Payments and Webhooks modules organized by use case.",
+    pay_done_h:"Done in week 1",
+    pay_d1:"Idempotency with Idempotency-Key: 201 on create, 200 on repeat, 409 if the payload changes",
+    pay_d2:"Outbox/inbox to publish and consume messages without losing them",
+    pay_d3:"HMAC-signed webhook with retries and DeadLetter",
+    pay_d4:"Simulated payment provider, SQL Server, and RabbitMQ via Docker Compose",
+    pay_d5:"Swagger UI in Development, unit and integration tests; flow verified 9/9 in a harness",
+    pay_todo_h:"Pending — not implemented yet",
+    pay_t1:"Complete weeks 2 to 4 of the plan",
+    pay_t2:"Replace the simulated provider with a real one",
+    pay_t3:"Deployment beyond local: it runs with Docker Compose today, not in production",
+    pay_repo:"View repository",
     jd_kicker:"Personal project", jd_badge:"On hold: desktop agent still to build",
     jd_desc:"Remote access built for developers: connect to your own machines from the browser, with code-based approval. The API (.NET 10) and the web app (Angular) are done and tested locally; the agent that has to run on the target PC is still missing, which is why the project is on hold.",
     jd_org:"Designed and built by me · .NET 10 API + Angular web",
@@ -69,7 +89,7 @@
     api_org:"Personal project · .NET 8",
     api_mock_ok:"Repository + Unit of Work",
     see_github:"View repository", see_github2:"View repository",
-    proj_note:"// JaviDesk, SISMAP Centros Educativos, and SIGASFL: real screenshots. Burocracia Cero, sso-universal-auth, and Api-Base: representations built into this page. For institutional systems I show no code or internal details.",
+    proj_note:"// JaviDesk, SISMAP Centros Educativos, and SIGASFL: real screenshots. payments-api, Burocracia Cero, sso-universal-auth, and Api-Base: representations built into this page. For institutional systems I show no code or internal details.",
     about_kicker:"About me", about_h_a:"Backend developer", about_h_b:"since 2022.",
     about_p1:"I'm a software developer working mainly on backend with C# and ASP.NET Core. Since 2022 I've built systems for Dominican public institutions: first at the Ministry of Economy, Planning and Development (MEPyD) and, since April 2025, at the Ministry of Public Administration (MAP).",
     about_p2:"My day-to-day work is designing REST APIs, modeling SQL Server databases, integrating systems that didn't talk to each other, and maintaining applications already in production. I organize code in layers and modules — Clean Architecture, SOLID, Repository, and Unit of Work — because these systems are maintained by more than one person, over years.",
@@ -175,6 +195,7 @@
     if (has("indicador") || has("indicator")) return techGlyph("chart", "#38BDF8");
     if (has("servicios backend") || has("backend services")) return techGlyph("server", "#A99BFF");
     if (has("solicitud") || has("application management")) return techGlyph("clipboard", "#FBBF24");
+    if (has("rabbitmq")) return techLogo("rabbitmq");
     if (has("swagger") || has("openapi")) return techLogo("swagger");
     if (has("docker")) return techLogo("docker");
     if (has("github")) return techLogo("github");
@@ -248,6 +269,45 @@
     en:{status:"Status",type:"Project type",role:"My role",stack:"Stack & focus",links:"Links",next:"Next project",view:"View case",crumb:"projects / ",close:"Close case study"}
   };
   var PROJECTS = {
+    "payments-api": {
+      mono:true,
+      media:{
+        es:'<div class="visual v-slate" role="img" aria-label="Representación visual de payments-api: crear pago con idempotencia, outbox a RabbitMQ y webhook firmado"><div class="flow-steps" aria-hidden="true"><div class="fstep"><span class="check">✓</span><strong>POST /payments</strong><span>Crear el pago</span></div><span class="farrow">→</span><div class="fstep"><span class="check">✓</span><strong>Idempotency-Key</strong><span>201 · 200 · 409 sin duplicar</span></div><span class="farrow">→</span><div class="fstep"><span class="check">✓</span><strong>Outbox → RabbitMQ</strong><span>Publicación confiable</span></div><span class="farrow">→</span><div class="fstep pending"><span class="check">→</span><strong>Webhook HMAC</strong><span>Reintentos y DeadLetter</span></div></div></div><p class="figcap">Representación del flujo de un pago, no una captura.</p>',
+        en:'<div class="visual v-slate" role="img" aria-label="Visual representation of payments-api: create a payment with idempotency, outbox to RabbitMQ, and a signed webhook"><div class="flow-steps" aria-hidden="true"><div class="fstep"><span class="check">✓</span><strong>POST /payments</strong><span>Create the payment</span></div><span class="farrow">→</span><div class="fstep"><span class="check">✓</span><strong>Idempotency-Key</strong><span>201 · 200 · 409, no duplicates</span></div><span class="farrow">→</span><div class="fstep"><span class="check">✓</span><strong>Outbox → RabbitMQ</strong><span>Reliable publishing</span></div><span class="farrow">→</span><div class="fstep pending"><span class="check">→</span><strong>Webhook HMAC</strong><span>Retries and DeadLetter</span></div></div></div><p class="figcap">Representation of a payment’s flow, not a screenshot.</p>'
+      },
+      es:{
+        kicker:"Proyecto personal · GitHub", title:"payments-api",
+        lede:"API de pagos en .NET 10 que estoy construyendo por semanas: voy en la 1 de 4. La base ya crea pagos sin duplicarlos ante reintentos, los publica con outbox hacia RabbitMQ y avisa el resultado con webhooks firmados. El proveedor de pagos es simulado y no hay despliegue en producción.",
+        status:"En desarrollo · semana 1 de 4", type:"Proyecto personal · API de pagos", role:"Lo diseñé y lo estoy desarrollando completo",
+        stack:[".NET 10","C#","SQL Server","RabbitMQ","Docker","Swagger / OpenAPI"],
+        links:[["Repositorio en GitHub — payments-api","https://github.com/Pinales004/payments-api"]],
+        facts:{h:"Datos del avance",stats:[["9/9","flujo verificado en harness"],["1 de 4","semana del plan"],["201 · 200 · 409","respuestas de idempotencia"],["2","módulos: Payments y Webhooks"]],note:"Proyecto en desarrollo; corre en local con Docker Compose, sin producción."},
+        sections:[
+          {h:"Qué es",p:["Una API para crear pagos y notificar su resultado. La estoy haciendo como proyecto personal, con un plan de 4 semanas, para trabajar los problemas propios de pagos: reintentos, mensajes que no se pueden perder y avisos que el cliente debe poder verificar."]},
+          {h:"El problema",p:["Si un cliente reintenta la creación de un pago porque no recibió respuesta, el sistema no puede cobrar dos veces. Y si la API guarda el pago pero cae antes de publicar el mensaje, el aviso nunca sale. Son los dos fallos que la base de la semana 1 ataca primero."]},
+          {h:"Mi participación",p:["Proyecto personal: diseño y desarrollo completos. La base de la semana 1 está publicada en mi GitHub (Pinales004/payments-api) y la sigo avanzando por semanas."]},
+          {h:"Arquitectura",items:["<strong>Monolito modular</strong> en .NET 10: módulos Payments y Webhooks, cada uno organizado por casos de uso.","<strong>Vertical Slice + CQRS ligero</strong> sin MediatR: cada caso de uso vive completo en su carpeta, sin capas que solo reenvían llamadas.","<strong>Minimal APIs</strong> como superficie HTTP, con Swagger UI disponible en Development.","<strong>SQL Server</strong> para los datos y <strong>RabbitMQ</strong> para los mensajes; todo levanta con Docker Compose."]},
+          {h:"Decisiones técnicas",items:["Idempotencia con Idempotency-Key: 201 al crear, 200 si se repite la misma petición y 409 si la misma clave llega con otro contenido.","Outbox/inbox: el mensaje se guarda en la misma transacción que el pago y se publica después, sin perderlo si algo cae en el medio.","Webhook firmado con HMAC para que el cliente verifique el origen, con reintentos y DeadLetter cuando la entrega no se logra.","Proveedor de pagos simulado: primero el flujo y sus garantías, después la integración real."]},
+          {h:"Estado",items:[["Base de la semana 1 en el repositorio público, con tests unitarios e integración.","done"],["Flujo completo verificado 9/9 en harness.","done"],["Semanas 2 a 4 del plan, proveedor real y despliegue fuera de local: pendientes.","todo"]]}
+        ]
+      },
+      en:{
+        kicker:"Personal project · GitHub", title:"payments-api",
+        lede:"A payments API on .NET 10 that I'm building week by week: currently week 1 of 4. The base already creates payments without duplicating them on retries, publishes them through an outbox to RabbitMQ, and reports the result with signed webhooks. The payment provider is simulated and there is no production deployment.",
+        status:"In development · week 1 of 4", type:"Personal project · Payments API", role:"Designed and being built by me",
+        stack:[".NET 10","C#","SQL Server","RabbitMQ","Docker","Swagger / OpenAPI"],
+        links:[["GitHub repository — payments-api","https://github.com/Pinales004/payments-api"]],
+        facts:{h:"Progress so far",stats:[["9/9","flow verified in a harness"],["1 of 4","week of the plan"],["201 · 200 · 409","idempotency responses"],["2","modules: Payments and Webhooks"]],note:"Project in development; runs locally with Docker Compose, not in production."},
+        sections:[
+          {h:"What it is",p:["An API to create payments and notify their result. I'm building it as a personal project, on a 4-week plan, to work through the problems specific to payments: retries, messages that must not be lost, and notifications the client can verify."]},
+          {h:"The problem",p:["If a client retries creating a payment because it never got a response, the system must not charge twice. And if the API saves the payment but crashes before publishing the message, the notification never goes out. Those are the two failures the week 1 base tackles first."]},
+          {h:"My role",p:["Personal project: full design and development. The week 1 base is published on my GitHub (Pinales004/payments-api) and I keep advancing it week by week."]},
+          {h:"Architecture",items:["<strong>Modular monolith</strong> on .NET 10: Payments and Webhooks modules, each organized by use case.","<strong>Vertical Slice + lightweight CQRS</strong> without MediatR: each use case lives complete in its folder, with no layers that only forward calls.","<strong>Minimal APIs</strong> as the HTTP surface, with Swagger UI available in Development.","<strong>SQL Server</strong> for data and <strong>RabbitMQ</strong> for messages; everything comes up with Docker Compose."]},
+          {h:"Technical decisions",items:["Idempotency with Idempotency-Key: 201 on create, 200 when the same request repeats, and 409 when the same key arrives with a different payload.","Outbox/inbox: the message is stored in the same transaction as the payment and published afterwards, so it isn't lost if something fails in between.","HMAC-signed webhook so the client can verify the origin, with retries and DeadLetter when delivery fails.","Simulated payment provider: the flow and its guarantees first, the real integration later."]},
+          {h:"Status",items:[["Week 1 base in the public repository, with unit and integration tests.","done"],["Full flow verified 9/9 in a harness.","done"],["Weeks 2 to 4 of the plan, a real provider, and deployment beyond local: pending.","todo"]]}
+        ]
+      }
+    },
     "javidesk": {
       mono:true,
       media:{
@@ -486,7 +546,7 @@
       }
     }
   };
-  var CASE_ORDER = ["javidesk","sismap","burocracia-cero","sigasfl","sso-universal-auth","api-base"];
+  var CASE_ORDER = ["payments-api","javidesk","sismap","burocracia-cero","sigasfl","sso-universal-auth","api-base"];
   var overlay = document.getElementById("case-overlay");
   var caseBody = document.getElementById("case-body");
   var caseCrumb = document.getElementById("case-crumb");
