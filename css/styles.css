@@ -683,3 +683,35 @@ picture{display:block}
   .tech-row li{padding:5px 10px 5px 8px;gap:6px}
   .tech-row .tech-logo{width:17px;height:17px}
 }
+
+/* ---------- fondo cuadriculado fijo + aire en stack (2026-12-28) ---------- */
+/* La cuadrícula vive en una capa fija detrás de todo el contenido:
+   se mantiene visible y quieta mientras se hace scroll. */
+html{background:var(--bg)}
+body{background:transparent}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(720px 420px at 78% 0%,rgba(81,43,212,.16),transparent 65%),
+    linear-gradient(var(--line-soft) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:auto,72px 72px,72px 72px;
+  opacity:.55;
+  -webkit-mask-image:radial-gradient(ellipse 110% 90% at 50% 0%,#000 55%,rgba(0,0,0,.55) 100%);
+          mask-image:radial-gradient(ellipse 110% 90% at 50% 0%,#000 55%,rgba(0,0,0,.55) 100%);
+}
+/* el hero ya no dibuja su propia cuadrícula (la pone la capa fija) */
+.hero::before{display:none}
+/* filosofía deja ver la cuadrícula fija en vez de taparla con fondo opaco */
+.philosophy{background:rgba(5,8,15,.55)}
+/* stack técnico: un poco más de margen entre tecnologías */
+.tech-row ul{gap:12px 14px}
+@media (max-width:720px){
+  .tech-row ul{gap:10px 12px}
+  /* arreglo contacto: título escala con el ancho, nunca se sale de la card */
+  .contact-panel h2{font-size:clamp(34px,11vw,52px)}
+  .contact-prompt{overflow-wrap:anywhere}
+  .contact-meta span{overflow-wrap:anywhere;min-width:0}
+  .contact-email{max-width:100%}
+  .contact-avail{text-align:left;min-width:0}
+}
