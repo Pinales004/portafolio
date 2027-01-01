@@ -715,3 +715,33 @@ body::before{
   .contact-email{max-width:100%}
   .contact-avail{text-align:left;min-width:0}
 }
+
+/* ---------- casos de estudio: misma cuadrícula fija + cartas transparentes (2027-01-01) ---------- */
+/* El panel de caso de estudio deja ver la misma capa fija cuadriculada
+   de la página principal (body::before): el overlay ya no la tapa con
+   fondo opaco y la cuadrícula se mantiene quieta al hacer scroll
+   dentro del panel, igual que en la principal. */
+.case-overlay{background:var(--bg)}
+.case-overlay::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(720px 420px at 78% 0%,rgba(81,43,212,.16),transparent 65%),
+    linear-gradient(var(--line-soft) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:auto,72px 72px,72px 72px;
+  opacity:.55;
+  -webkit-mask-image:radial-gradient(ellipse 110% 90% at 50% 0%,#000 55%,rgba(0,0,0,.55) 100%);
+          mask-image:radial-gradient(ellipse 110% 90% at 50% 0%,#000 55%,rgba(0,0,0,.55) 100%);
+}
+.case-body{position:relative;z-index:1}
+/* Cartas de información: todas transparentes con el mismo tratamiento
+   (antes unas eran opacas y otras no). Fondo apenas teñido para que el
+   texto se lea sobre la cuadrícula, borde suave y sombra ligera. */
+.work-card,.job,.edu article,.case-box,.hero-fig,.contact-panel,.arch-detail{
+  background:rgba(16,24,38,.38);
+  border:1px solid var(--line-soft);
+  box-shadow:0 24px 48px -36px rgba(0,0,0,.85);
+}
+.work-card:hover,.job:hover,.edu article:hover{
+  background:rgba(16,24,38,.52);
+}
